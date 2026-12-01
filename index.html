@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="assets/css/home.css">
     <script src="assets/js/circles.js" defer></script>
     <script src="assets/js/contact.js" defer></script>
+    <script src="assets/js/project-preview.js" defer></script>
 </head>
 
 <body>
@@ -43,10 +44,34 @@
             <h2 id="projects-heading">Projects</h2>
             <ul class="project-list">
                 <li class="project-card project-card--groundworkai">
-                    <h3><a href="projects/groundworkai.html">GroundWorkAI</a></h3>
+                    <div class="project-preview" aria-hidden="true">
+                        <svg class="groundwork-accent-line" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d="M0 100L100 0" vector-effect="non-scaling-stroke"/></svg>
+                        <div class="groundwork-car-track">
+                            <svg class="groundwork-car" viewBox="0 0 28 48" focusable="false">
+                                <rect x="4" y="2" width="20" height="44" rx="6" fill="#aac6a4"/>
+                                <rect x="7" y="12" width="14" height="9" rx="2" fill="#04380e"/>
+                                <rect x="8" y="34" width="12" height="5" rx="1" fill="#04380e"/>
+                            </svg>
+                        </div>
+                        <img src="assets/discoverAndDetect.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
+                        <img src="assets/review.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
+                        <img src="assets/workOrder.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
+                        <img src="assets/workOrder.png" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
+                        <img src="assets/discoverAndDetect.png" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
+                        <img src="assets/review.png" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
+                    </div>
+                    <h3><a href="projects/groundworkai.html"><span class="project-title-idle">GroundWorkAI</span><span class="project-title-banner" aria-hidden="true">GroundWorkAI</span></a></h3>
                 </li>
                 <li class="project-card project-card--dcsms">
-                    <h3><a href="projects/dcsms.html">DCSMS</a></h3>
+                    <div class="project-preview" aria-hidden="true">
+                        <img src="assets/dcsms-overview.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
+                        <img src="assets/dcsms-facility.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
+                        <img src="assets/DCSMSRoadmap.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
+                        <img src="assets/DCSMSRoadmap.png" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
+                        <img src="assets/dcsms-overview.png" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
+                        <img src="assets/dcsms-facility.png" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
+                    </div>
+                    <h3><a href="projects/dcsms.html"><span class="project-title-idle">DCSMS</span><span class="project-title-banner" aria-hidden="true">DCSMS</span></a></h3>
                 </li>
             </ul>
         </section>
