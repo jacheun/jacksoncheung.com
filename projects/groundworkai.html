@@ -7,9 +7,21 @@
     <meta name="description" content="GroundworkAI — a DubHacks 2026 team project connecting AI-assisted road-damage detection with human review and repair coordination.">
     <link rel="stylesheet" href="../assets/css/home.css">
     <link rel="stylesheet" href="../assets/css/groundworkai.css">
+    <script src="../assets/js/groundwork-transition.js"></script>
     <script src="../assets/js/image-viewer.js" defer></script>
 </head>
 <body>
+    <div class="delivery-truck" aria-hidden="true">
+        <svg viewBox="0 0 300 150" focusable="false">
+            <rect x="24" y="30" width="164" height="82" rx="3" fill="#04380e"/>
+            <path d="M188 58H235L270 87V112H188Z" fill="#70a67a"/>
+            <path d="M201 68H231L252 86H201Z" fill="#f0f1e8"/>
+            <g class="delivery-truck-gate"><rect x="18" y="34" width="7" height="74" rx="1" fill="#aac6a4"/></g>
+            <g fill="#254c3d"><circle cx="63" cy="116" r="15"/><circle class="delivery-truck-front-wheel" cx="231" cy="116" r="15"/></g>
+        </svg>
+        <div class="truck-smoke"><span></span><span></span><span></span></div>
+    </div>
+    <div class="truck-pothole" aria-hidden="true"></div>
     <header class="capsule">
         <a class="capsule-name" href="../index.html">Jackson Cheung</a>
         <nav aria-label="Primary">
