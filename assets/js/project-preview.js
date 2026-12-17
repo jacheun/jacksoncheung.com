@@ -8,9 +8,9 @@
             else uniqueImages.set(image.src, image);
         });
         const images = [...uniqueImages.values()];
-        const isGroundwork = card.classList.contains('project-card--groundworkai');
+        if (!images.length) return;
         const singleRow = card.dataset.previewRows === '1';
-        const entranceDuration = isGroundwork ? 1.6 : 0.9;
+        const entranceDuration = 1.6;
         const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
         if (card.dataset.previewOrder === 'fixed') {
             setupFixedRows(card, images, entranceDuration, preference);

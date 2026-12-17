@@ -23,7 +23,7 @@
     </div>
 
     <header class="capsule">
-        <span class="capsule-name">Jackson Cheung</span>
+        <span class="capsule-name" aria-current="page">Jackson Cheung</span>
         <nav aria-label="Primary">
             <ul class="capsule-links">
                 <li><a href="about.html">About</a></li>
@@ -44,8 +44,14 @@
         <section id="projects" class="projects" aria-labelledby="projects-heading">
             <h2 id="projects-heading">Projects</h2>
             <ul class="project-list">
-                <li class="project-card project-card--groundworkai" data-preview-order="fixed">
+                <li class="project-card project-card--groundworkai project-card--title-banner">
                     <div class="project-preview" aria-hidden="true">
+                        <div class="groundwork-landscape">
+                            <div class="groundwork-landscape-track">
+                                <img src="assets/groundwork-landscape-minimal.png" alt="" decoding="async">
+                                <img src="assets/groundwork-landscape-minimal.png" alt="" decoding="async">
+                            </div>
+                        </div>
                         <svg class="groundwork-accent-line" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d="M0 100L100 0" vector-effect="non-scaling-stroke"/></svg>
                         <div class="groundwork-car-track">
                             <svg class="groundwork-car" viewBox="0 0 28 48" focusable="false">
@@ -54,33 +60,28 @@
                                 <rect x="8" y="34" width="12" height="5" rx="1" fill="#04380e"/>
                             </svg>
                         </div>
-                        <img src="assets/discoverAndDetect.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
-                        <img src="assets/review.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
-                        <img src="assets/workOrder.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
-                        <img src="assets/GWAIp1.jpeg" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
-                        <img src="assets/GWAIp2.jpeg" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
-                        <img src="assets/GWAIp3.jpeg" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
-                        <img src="assets/Screenshot%202026-12-01%20at%203.54.05%E2%80%AFPM.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
+                        <div class="groundwork-car-track groundwork-truck-track">
+                            <svg class="groundwork-road-truck" viewBox="0 0 28 68" focusable="false">
+                                <rect x="4" y="3" width="20" height="39" rx="2" fill="#d1ddc9"/>
+                                <rect x="5" y="44" width="18" height="20" rx="3" fill="#70a67a"/>
+                                <rect x="7" y="53" width="14" height="5" rx="1" fill="#04380e"/>
+                                <path d="M7 62H10M18 62H21" stroke="#f0f1e8" stroke-width="2"/>
+                            </svg>
+                        </div>
                     </div>
                     <h3><a href="projects/groundworkai.html"><span class="project-title-idle">GroundWorkAI</span><span class="project-title-banner" aria-hidden="true">GroundWorkAI</span></a></h3>
                 </li>
-                <li class="project-card project-card--dcsms">
-                    <div class="project-preview" aria-hidden="true">
-                        <img src="assets/dcsms-overview.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
-                        <img src="assets/dcsms-facility.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
-                        <img src="assets/DCSMSRoadmap.png" alt="" class="project-preview-image" data-direction="1" loading="lazy" decoding="async">
-                        <img src="assets/DCSMSRoadmap.png" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
-                        <img src="assets/dcsms-overview.png" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
-                        <img src="assets/dcsms-facility.png" alt="" class="project-preview-image" data-direction="-1" loading="lazy" decoding="async">
-                    </div>
+                <li class="project-card project-card--dcsms project-card--title-banner">
                     <h3><a href="projects/dcsms.html"><span class="project-title-idle">DCSMS</span><span class="project-title-banner" aria-hidden="true">DCSMS</span></a></h3>
+                </li>
+                <li class="project-card project-card--volo project-card--title-banner">
+                    <h3><a href="projects/volo.html"><span class="project-title-idle">Volo</span><span class="project-title-banner" aria-hidden="true">Volo</span></a></h3>
                 </li>
             </ul>
         </section>
 
         <section class="actions" aria-label="Links and contact">
-            <a class="pill resume" href="https://drive.google.com/file/d/1ex8mYPBwGBFeVEp9iIui6OHrApG25VaC/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
-            <button class="pill notes" type="button">Leave a note</button>
+            <a class="pill resume" href="https://drive.google.com/file/d/1ex8mYPBwGBFeVEp9iIui6OHrApG25VaC/view" target="_blank" rel="noopener noreferrer">Resume</a>
             <button class="pill contact" id="contact" type="button" aria-live="polite">Contact</button>
         </section>
     </main>

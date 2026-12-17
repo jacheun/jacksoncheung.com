@@ -119,6 +119,10 @@ main {
     text-transform: uppercase;
 }
 
+.capsule [aria-current="page"] {
+    color: var(--accent);
+}
+
 .capsule-links {
     display: flex;
     gap: 0.5rem;
@@ -255,9 +259,20 @@ main {
 }
 
 .project-card--timer { --hover: #383a3d; }
-.project-card--dcsms { --hover: #e8eff8; --banner: #295291; }
+.project-card--dcsms {
+    --hover: #e8eff8;
+    --banner: #295291;
+    background-color: #e8eff8;
+    transition: none;
+}
+.project-card--volo {
+    --hover: #e8d7c2;
+    --banner: #765031;
+    background-color: var(--hover);
+    transition: none;
+}
 .project-card--crime { --hover: #e60000; }
-.project-card--groundworkai { --hover: #f0f1e8; --banner: #04380e; }
+.project-card--groundworkai { --hover: #f0f1e8; --banner: #04380e; background-color: #f0f1e8; }
 /* ==========================================================================
    Action buttons (resume / note / contact)
    ========================================================================== */
@@ -306,14 +321,14 @@ main {
     .scroll-arrow img { animation: none; }
 }
 
-/* Project screenshot streams; the title and full-card link stay above them. */
-:is(.project-card--groundworkai, .project-card--dcsms) {
+.project-card--title-banner {
+    --title-slide-duration: 950ms;
     display: grid;
     overflow: hidden;
     isolation: isolate;
 }
 
-:is(.project-card--groundworkai, .project-card--dcsms):is(:hover, :focus-within) {
+.project-card--title-banner:is(:hover, :focus-within) {
     color: var(--text);
 }
 
@@ -324,7 +339,7 @@ main {
     visibility: hidden;
 }
 
-:is(.project-card--groundworkai, .project-card--dcsms):is(:hover, :focus-within) .project-preview {
+.project-card--groundworkai:is(:hover, :focus-within) .project-preview {
     visibility: visible;
 }
 
@@ -358,8 +373,53 @@ main {
     isolation: isolate;
 }
 
-.project-card--groundworkai {
-    --title-slide-duration: 950ms;
+.groundwork-landscape {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 64%;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 81.25% 100%, 0 100%);
+    z-index: -3;
+}
+
+.groundwork-landscape-track {
+    width: 100%;
+    /* Map the scrolling terrain onto the road's diagonal without warping it. */
+    rotate: 12deg;
+    scale: 1.5;
+    transform-origin: center top;
+    will-change: transform;
+}
+
+.groundwork-landscape img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.project-card--groundworkai:is(:hover, :focus-within) .groundwork-landscape {
+    animation: groundwork-landscape-enter 1200ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes groundwork-landscape-enter {
+    from { transform: translate(-18.75%, 100%); }
+    to { transform: translate(0, 0); }
+}
+
+.project-card--groundworkai:is(:hover, :focus-within) .groundwork-landscape-track {
+    animation: groundwork-landscape-scroll 45s linear infinite;
+}
+
+@keyframes groundwork-landscape-scroll {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card--groundworkai:is(:hover, :focus-within) .groundwork-landscape,
+    .project-card--groundworkai:is(:hover, :focus-within) .groundwork-landscape-track {
+        animation: none;
+    }
 }
 
 .project-card--groundworkai .project-preview::after {
@@ -439,6 +499,27 @@ main {
     63.636%, 100% { left: 112%; bottom: 112%; }
 }
 
+.groundwork-truck-track {
+    left: 53.25%;
+}
+
+.groundwork-road-truck {
+    position: absolute;
+    width: 16%;
+    height: auto;
+    transform: translate(-50%, 50%) rotate(12deg);
+    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 25%));
+}
+
+.project-card--groundworkai:is(:hover, :focus-within) .groundwork-road-truck {
+    animation: groundwork-truck-drive 22s 4s linear infinite both;
+}
+
+@keyframes groundwork-truck-drive {
+    from { left: 116%; bottom: 116%; }
+    36.364%, 100% { left: -16%; bottom: -16%; }
+}
+
 .project-card--groundworkai:is(:hover, :focus-within) .groundwork-accent-line path {
     animation: groundwork-accent-rise 1.5s linear infinite;
 }
@@ -488,7 +569,7 @@ main {
 }
 
 /* Two visual positions share one accessible, full-card link. */
-:is(.project-card--groundworkai, .project-card--dcsms) h3 {
+.project-card--title-banner h3 {
     z-index: 1;
 }
 
@@ -519,18 +600,18 @@ main {
     transform: translateX(-110%);
 }
 
-:is(.project-card--groundworkai, .project-card--dcsms):is(:hover, :focus-within) .project-title-idle {
+.project-card--title-banner:is(:hover, :focus-within) .project-title-idle {
     left: calc(100% + 12rem);
 }
 
-:is(.project-card--groundworkai, .project-card--dcsms):is(:hover, :focus-within) .project-title-banner {
+.project-card--title-banner:is(:hover, :focus-within) .project-title-banner {
     transform: translateX(0);
     transition-delay: 100ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .project-preview { display: none; }
-    :is(.project-card--groundworkai, .project-card--dcsms) { transition: none; }
+    .project-card--title-banner { transition: none; }
     .project-title-idle,
     .project-title-banner { transition: none; }
 }

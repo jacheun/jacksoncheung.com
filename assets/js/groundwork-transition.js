@@ -31,7 +31,7 @@
         const cargo = [...hero.querySelectorAll('h1, .hero-desc, .project-summary, .project-demo')];
         const truck = document.querySelector('.delivery-truck');
         const gate = truck.querySelector('.delivery-truck-gate');
-        const pothole = document.querySelector('.truck-pothole');
+        const potholes = [...document.querySelectorAll('.truck-pothole')];
         const animations = [];
         let finished = false;
         const cleanup = () => {
@@ -72,12 +72,12 @@
                 const approach = truck.animate([
                     {transform: `translateX(${-truckWidth - 30}px)`},
                     {transform: `translateX(${dropX}px)`},
-                ], {duration: 1700, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards'});
+                ], {duration: 1000, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards'});
                 animations.push(approach);
                 await approach.finished;
                 if (finished) return;
                 const opening = gate.animate([{transform: 'rotate(0deg)'}, {transform: 'rotate(-95deg)'}],
-                    {duration: 500, easing: 'ease-out', fill: 'forwards'});
+                    {duration: 300, easing: 'ease-out', fill: 'forwards'});
                 animations.push(opening);
                 await opening.finished;
                 if (finished) return;
@@ -93,14 +93,14 @@
                         {visibility: 'visible', opacity: 1, transform: 'translate(0, 10px) scale(1.02, .94)', offset: 0.65},
                         {visibility: 'visible', opacity: 1, transform: 'translate(0, -9px) scale(.99, 1.02)', offset: 0.82},
                         {visibility: 'visible', opacity: 1, transform: 'translate(0, 0) scale(1)', offset: 1},
-                    ], {duration: 1200, delay: index * 200, easing: 'ease-in-out', fill: 'both'});
+                    ], {duration: 700, delay: index * 120, easing: 'ease-in-out', fill: 'both'});
                     animations.push(animation);
                     return animation.finished;
                 });
                 await Promise.all(drops);
                 if (finished) return;
                 const closing = gate.animate([{transform: 'rotate(-95deg)'}, {transform: 'rotate(0deg)'}],
-                    {duration: 450, easing: 'ease-in-out', fill: 'forwards'});
+                    {duration: 250, easing: 'ease-in-out', fill: 'forwards'});
                 animations.push(closing);
                 await closing.finished;
                 if (finished) return;
@@ -113,16 +113,18 @@
                 const tilt = 5 * Math.PI / 180;
                 const centerOffset = truckWidth * (0.22 + 0.28 * Math.cos(tilt) + 0.15 * Math.sin(tilt));
                 const stuckX = letter.left + letter.width / 2 - centerOffset;
-                pothole.style.left = `${stuckX + truckWidth * 0.77}px`;
-                pothole.style.top = `${top + truckWidth * 0.425}px`;
-                pothole.style.width = `${truckWidth * 0.24}px`;
+                potholes.forEach(pothole => {
+                    pothole.style.left = `${stuckX + truckWidth * 0.77}px`;
+                    pothole.style.top = `${top + truckWidth * 0.425}px`;
+                    pothole.style.width = `${truckWidth * 0.24}px`;
+                });
                 const breakdown = truck.animate([
                     {transform: `translate(${dropX}px, 0) rotate(0deg)`, offset: 0},
                     {transform: `translate(${stuckX}px, 0) rotate(0deg)`, offset: 0.65},
                     {transform: `translate(${stuckX}px, 7px) rotate(7deg)`, offset: 0.8},
                     {transform: `translate(${stuckX}px, 2px) rotate(3deg)`, offset: 0.9},
                     {transform: `translate(${stuckX}px, 5px) rotate(5deg)`, offset: 1},
-                ], {duration: 1500, easing: 'ease-in-out', fill: 'forwards'});
+                ], {duration: 900, easing: 'ease-in-out', fill: 'forwards'});
                 animations.push(breakdown);
                 await breakdown.finished;
                 if (finished) return;

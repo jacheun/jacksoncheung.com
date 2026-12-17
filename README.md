@@ -19,6 +19,6 @@ Run `npm run check` before publishing. This checks JavaScript syntax, local HTML
 
 Edit the HTML directly to update content. Keep styles scoped to their page, and load scripts only on pages that use them. Relative asset paths allow the site to work on static hosting without server routing.
 
-The About and Seattle Crime Data pages are placeholders. The Leave a note button and unlinked project cards also remain unfinished. The contact button copies the email address and opens an email draft if clipboard access fails. Background animation follows the system's reduced-motion preference and pauses when the page is hidden.
+The About and Seattle Crime Data pages are placeholders. Unlinked project cards also remain unfinished. The contact button copies the email address and opens an email draft if clipboard access fails. Background animation follows the system's reduced-motion preference and pauses when the page is hidden.
 
 Deploy the HTML files, `projects/`, and `assets/` to any static host. No compilation is necessary.

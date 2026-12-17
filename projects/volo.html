@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volo | Jackson Cheung</title>
+    <link rel="stylesheet" href="../assets/css/home.css">
+    <link rel="stylesheet" href="../assets/css/groundworkai.css">
+    <style>
+        :root {
+            --text: #57371f;
+            --accent: #765031;
+        }
+
+        .project-hero h1,
+        .case-study h2,
+        .case-study h3,
+        .project-facts dt {
+            color: var(--text);
+        }
+
+        .project-demo {
+            width: auto;
+            min-height: 50px;
+            height: auto;
+            padding: 0.75rem 1.25rem;
+            background-color: var(--text);
+            border-color: var(--text);
+            color: #fff;
+        }
+
+        .project-demo:hover,
+        .project-demo:focus-visible {
+            background-color: var(--accent);
+        }
+
+        .project-demo:focus-visible {
+            outline-color: var(--accent);
+        }
+
+        .research-link {
+            color: inherit;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="capsule">
+        <a class="capsule-name" href="../index.html">Jackson Cheung</a>
+        <nav aria-label="Primary">
+            <ul class="capsule-links">
+                <li><a href="../about.html">About</a></li>
+                <li><a href="https://www.linkedin.com/in/jacksoncheung123" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero project-hero" aria-labelledby="project-heading">
+            <h1 id="project-heading">Volo</h1>
+            <p class="hero-desc">Assisting small organizations with volunteer management</p>
+            <a class="pill project-demo" href="https://volo-36c7d.web.app/" target="_blank" rel="noopener noreferrer">View prototype <span aria-hidden="true">↗</span></a>
+            <a class="scroll-arrow" href="#context">
+                <img src="../assets/downArrow.png" alt="Read the Volo case study">
+            </a>
+        </section>
+        <article class="case-study" aria-label="Volo case study">
+            <dl class="project-facts">
+                <div><dt>Tools:</dt><dd>HTML, CSS, React, JavaScript, Firebase</dd></div>
+            </dl>
+
+            <section id="context">
+                <h2>Context:</h2>
+                <p>As part of INFO 340: Client-Side Development, my team of four was tasked with designing and developing a website with two major features and one minor feature. Over three months, we collaborated using GitHub for version control and Firebase for data storage and management.</p>
+            </section>
+
+            <section id="problem">
+                <h2>Problem:</h2>
+                <p>Nonprofit organizations and charities rely heavily on volunteers to operate and meet their mission goals. However, finding volunteers has become increasingly difficult as volunteers expect clear and organized information about opportunities. For smaller and local organizations, the tools needed to provide this information can be too costly. In fact, <a class="research-link" href="https://www.dogood.umd.edu/research-impact/publications/state-volunteer-engagement-insights-nonprofit-leaders-and-funders">research</a> shows that nearly half (46.8%) of CEOs say volunteer management is a major challenge for their organization. Many of the struggles include onboarding volunteers, keeping them motivated, and coordinating communication across teams. Based on our research, our team decided to create Volo to help organizations recruit and manage volunteers more effectively.</p>
+            </section>
+
+            <section id="solution">
+                <h2>Solution:</h2>
+                <p>Over the course of three months, we designed Volo to address these three main challenges.</p>
+
+                <h3>Onboarding</h3>
+                <p>Onboarding volunteers can be challenging when a lack of clear event information leaves them unsure of what to expect. Volo addresses this by allowing event coordinators to create roles with detailed descriptions and clear expectations. This helps volunteers understand their responsibilities and feel confident in their role from the moment they sign up.</p>
+
+                <h3>Volunteer Motivation</h3>
+                <p>Keeping volunteers motivated and committed can be difficult when they feel underutilized or disconnected from an event’s impact. Volo allows volunteers to filter opportunities based on their preferences and accessibility needs. We implemented filters for seated roles, step-free access, and roles that require no lifting. By helping volunteers find opportunities that fit their needs and abilities, we aim to make volunteering more inclusive and encourage continued participation.</p>
+
+                <h3>Communication</h3>
+                <p>When event information is spread across multiple platforms, volunteers can easily become frustrated or confused. Searching through several emails or switching between websites to find important details makes it harder to stay informed. Volo addresses this by keeping all event information in one place. Once volunteers sign up for an event, they can view updates from event coordinators and submit questions through a built-in form.</p>
+            </section>
+
+            <section id="whats-next">
+                <h2>So what's next?</h2>
+                <p>Due to time constraints and project requirements, we weren’t able to implement everything we had planned. One feature we hope to add in the future is the ability to create reusable event presets with prefilled information. This would simplify the event creation process for organizations that frequently host recurring events.</p>
+                <p>Since this project focused primarily on technical development, we also had limited opportunities to conduct user research and test our designs. Moving forward, we hope to gather feedback from both volunteers and event coordinators to better understand their needs and identify areas where Volo could improve.</p>
+            </section>
+        </article>
+        <section class="actions" aria-label="More projects">
+            <a class="pill" href="../index.html#projects">All projects</a>
+        </section>
+    </main>
+</body>
+</html>

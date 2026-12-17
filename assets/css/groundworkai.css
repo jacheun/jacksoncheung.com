@@ -243,18 +243,24 @@ html:has(.image-viewer[open]) {
     pointer-events: none;
 }
 
-/* The near road edge covers anything below the opening, including the wheel. */
+.truck-pothole--back { z-index: 19; }
+.truck-pothole--front { z-index: 21; }
+
+/* The truck sits between the far rim and the near road edge. */
 .truck-pothole::before {
     content: "";
     position: absolute;
-    inset: 0;
-    border: 2px solid #aac6a4;
-    border-radius: 50%;
-    background: #254c3d;
+    inset: -6px -12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23898d88' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M23 17L14 12L6 14L1 9M96 17L105 10L114 12L119 6M87 29L96 34L108 33M29 29L22 36L12 34'/%3E%3C/g%3E%3Cpath d='M18 18L25 11L39 10L46 6L62 8L76 6L85 11L98 13L103 20L98 27L86 30L75 34L60 32L48 35L35 31L24 29L17 24Z' fill='%23969b94'/%3E%3Cpath d='M24 19L30 14L44 14L49 11L62 13L75 11L82 15L94 17L97 22L90 27L76 29L61 27L48 30L37 27L27 25Z' fill='%23383f39'/%3E%3Cpath d='M27 20L33 16L46 16L51 13L64 15L76 13L84 17L92 18L89 22L76 20L64 22L51 20L39 23Z' fill='%231d2620'/%3E%3Cpath d='M30 27L40 29L48 32M77 31L87 28L94 27' fill='none' stroke='%23b8bcb5' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     z-index: 1;
 }
 
-.truck-pothole::after {
+.truck-pothole--back::before { clip-path: inset(0 0 50% 0); }
+.truck-pothole--front::before { clip-path: inset(50% 0 0 0); }
+
+.truck-pothole--front::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -266,7 +272,7 @@ html:has(.image-viewer[open]) {
 
 .truck-stranded .truck-pothole {
     display: block;
-    animation: truck-pothole-appear 700ms ease-out both;
+    animation: truck-pothole-appear 420ms ease-out both;
 }
 
 @keyframes truck-pothole-appear {
